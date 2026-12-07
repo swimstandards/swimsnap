@@ -1,0 +1,212 @@
+.psych-sheet {
+  --psych-ink: #102739;
+  --psych-muted: #506779;
+  --psych-line: #dbe7ee;
+  --psych-accent: #7ce5ef;
+  color: var(--psych-ink);
+  background: #f3f8fa;
+  font-family: system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.psych-shell {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.psych-hero {
+  background: #0b2032;
+  color: #fff;
+  padding-block: 1rem clamp(1.75rem, 5vw, 3.5rem);
+  border-bottom: 4px solid var(--psych-accent);
+}
+
+.psych-breadcrumb {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  margin-bottom: clamp(1.1rem, 4vw, 2.5rem);
+  font-size: .875rem;
+}
+
+.psych-breadcrumb a, .psych-meet-date {
+  color: #d6e8f0;
+}
+
+.psych-meet-name {
+  margin: 0;
+  color: #a5eff4;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.psych-hero h1 {
+  margin: .15em 0 .2em;
+  font-size: clamp(2.65rem, 8.5vw, 6rem);
+  font-weight: 750;
+  letter-spacing: -.075em;
+  line-height: 1.05;
+}
+
+.psych-hero h1 span {
+  color: var(--psych-accent);
+}
+
+.psych-meet-date {
+  margin: 0;
+}
+
+.psych-content {
+  padding-block: 1.5rem 2rem;
+}
+
+.psych-controls {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.35fr;
+  gap: .75rem;
+}
+
+.psych-controls label {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.psych-controls input, .psych-controls select {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem .65rem;
+  border: 1px solid #aabfcb;
+  border-radius: .65rem;
+  background-color: #fff;
+  color: var(--psych-ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.psych-controls select {
+  appearance: none;
+  padding-right: 1.65rem;
+  background-image: linear-gradient(45deg, transparent 50%, #506779 50%), linear-gradient(135deg, #506779 50%, transparent 50%);
+  background-position: calc(100% - 14px) center, calc(100% - 9px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.psych-sheet :is(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #0084a4 !important;
+  outline-offset: 3px;
+}
+
+.psych-status, .psych-event-meta, .psych-rank, .psych-seed-detail, .psych-document {
+  color: var(--psych-muted);
+  font-size: .875rem;
+}
+
+.psych-status {
+  margin: .85rem 0;
+}
+
+.psych-event {
+  margin-bottom: .85rem;
+  border: 1px solid var(--psych-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.psych-event summary, .psych-document summary {
+  cursor: pointer;
+  padding: .85rem 1rem;
+  min-height: 48px;
+  border-radius: 1rem;
+}
+
+.psych-event summary > span {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: .35rem;
+  max-width: calc(100% - 2rem);
+}
+
+.psych-event[open] summary {
+  border-bottom: 1px solid var(--psych-line);
+  border-radius: 1rem 1rem 0 0;
+}
+
+.psych-event-meta {
+  display: block;
+  margin-bottom: .15rem;
+  font-weight: 650;
+}
+
+.psych-seeds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psych-seed {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, auto);
+  gap: .45rem;
+  align-items: center;
+  padding: .65rem .85rem;
+  border-bottom: 1px solid var(--psych-line);
+  overflow-wrap: anywhere;
+}
+
+.psych-seed:first-child {
+  background: #eff9fc;
+}
+
+.psych-seed:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 1rem 1rem;
+}
+
+.psych-seed-detail {
+  display: block;
+  margin-top: .15rem;
+}
+
+.psych-seed-time {
+  max-width: 10ch;
+  text-align: right;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.psych-empty {
+  margin: 0;
+  padding: .85rem 1rem;
+}
+
+.psych-document {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--psych-line);
+}
+
+.psych-document summary {
+  padding-inline: 0;
+}
+
+.psych-document [data-bs-target="#reportIssueBox"] {
+  position: static !important;
+}
+
+@media (max-width: 42rem) {
+  .psych-controls {
+    grid-template-columns: 1fr 1.35fr;
+  }
+
+  .psych-search {
+    grid-column: 1 / -1;
+  }
+}

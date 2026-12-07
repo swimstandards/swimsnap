@@ -45,6 +45,7 @@
       gtag('config', '<?= htmlspecialchars($_ENV['GTAG_ID']) ?>');
     </script>
   <?php endif; ?>
+  <?= $this->section('head') ?>
 </head>
 
 <body>
@@ -122,7 +123,7 @@
   <?php endif; ?>
 
   <main>
-    <?php if (isset($full_width) && $full_width): ?>
+    <?php if (!empty($full_width) || !empty($fluid_content)): ?>
       <?= $this->section('content') ?>
     <?php else: ?>
       <div class="container p-4">
