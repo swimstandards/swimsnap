@@ -1,16 +1,18 @@
 <?php $this->layout('layout', ['title' => 'Time Standards']) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">All Standards</li>
   </ol>
 </nav>
 
 <h1>Time Standards</h1>
-<p class="text-muted">
+<p>
   Browse time standards for swim meets, sorted by meet date. Use the search to find a specific meet or sort by recently added. Missing one? Help the community by uploading it below.
 </p>
+<?php $this->end() ?>
 
 <a href="<?= $base_url ?>/upload-file.php" class="btn btn-sm btn-primary mb-4">
   Upload a Hytek Event Setup File

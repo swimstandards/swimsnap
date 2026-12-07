@@ -1,177 +1,268 @@
-/** Override **/
-
+/* SwimSnap theme */
 :root {
-  --bs-primary: #16649e;
-  --bs-secondary: #f59637;
-  --bs-pagination-color: #16649e;
-  --bs-pagination-hover-color: #0d4d7c;
+  --site-navy: #0b2032;
+  --site-ink: #102739;
+  --site-muted: #506779;
+  --site-line: #dbe7ee;
+  --site-canvas: #f3f8fa;
+  --site-tint: #eff9fc;
+  --site-accent: #7ce5ef;
+  --site-hero-copy: #d6e8f0;
+  --site-link: #006995;
+  --site-link-hover: #005271;
+  --site-field-border: #aabfcb;
+  --site-radius: 1rem;
+  --site-control-radius: .65rem;
+  --bs-body-bg: var(--site-canvas);
+  --bs-body-color: var(--site-ink);
+  --bs-secondary-color: var(--site-muted);
+  --bs-border-color: var(--site-line);
+  --bs-primary: var(--site-link);
+  --bs-primary-rgb: 0, 105, 149;
+  --bs-secondary: var(--site-muted);
+  --bs-secondary-rgb: 80, 103, 121;
+  --bs-link-color: var(--site-link);
+  --bs-link-hover-color: var(--site-link-hover);
 }
 
-html,
 body {
-  height: 100%;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 main {
   flex: 1;
+  min-width: 0;
 }
 
-.top-with-shoutout {
-  top: 50px;
+.site-shell {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
-.bg-primary {
-  background-color: var(--bs-primary) !important;
+.site-content {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.text-primary {
-  color: var(--bs-primary) !important;
+.site-navbar {
+  background: var(--site-navy);
 }
 
-input:focus,
-button:focus,
-.form-control:focus,
-.btn:focus {
-  box-shadow: none !important;
-  outline: none !important;
-}
-
-a {
-  color: #16649e;
-}
-a:hover {
-  color: #0d4c7d; /* slightly darker on hover */
-  text-decoration: underline;
+nav.site-navbar {
+  border-bottom: 1px solid #304b5e;
 }
 
 .navbar-brand:hover {
   text-decoration: none;
 }
 
+#toggleSearchBtn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.site-hero {
+  padding-block: clamp(1.25rem, 4vw, 2.75rem) clamp(1.75rem, 5vw, 3.5rem);
+  color: #fff;
+  background: var(--site-navy);
+  border-bottom: 4px solid var(--site-accent);
+}
+
+.site-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.5vw, 4.25rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.site-hero p {
+  margin: .75rem 0 0;
+  color: var(--site-hero-copy);
+}
+
+.site-hero .breadcrumb {
+  --bs-breadcrumb-divider-color: var(--site-hero-copy);
+  --bs-breadcrumb-item-active-color: var(--site-hero-copy);
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.site-hero .breadcrumb a {
+  color: var(--site-hero-copy);
+}
+
+.site-home-hero {
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+
+.site-home-hero h1 {
+  font-size: clamp(3rem, 8.5vw, 6rem);
+  letter-spacing: -.075em;
+}
+
+.site-accent {
+  color: var(--site-accent);
+}
+
+.site-home-actions {
+  max-width: 45rem;
+  margin-top: 1.5rem;
+}
+
+.site-footer {
+  color: var(--site-muted);
+  border-top: 1px solid var(--site-line);
+  background: #fff;
+}
+
+a {
+  color: var(--site-link);
+}
+
+a:hover {
+  color: var(--site-link-hover);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #0084a4;
+  outline-offset: 3px;
+}
+
+.card {
+  --bs-card-border-radius: var(--site-radius);
+  --bs-card-inner-border-radius: calc(var(--site-radius) - 1px);
+  --bs-card-bg: #fff;
+  --bs-card-cap-bg: var(--site-tint);
+}
+
+.card-title, .list-group-item {
+  overflow-wrap: anywhere;
+}
+
+.list-group {
+  --bs-list-group-bg: #fff;
+  --bs-list-group-border-radius: var(--site-control-radius);
+  --bs-list-group-action-hover-bg: var(--site-tint);
+}
+
 .search-results {
   position: absolute;
   width: 100%;
   z-index: 3;
-  top: calc(100% + 0.25rem);
+  top: calc(100% + .25rem);
   max-height: 300px;
   overflow-y: auto;
-  background-color: #f8f9fa;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
-  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 .5rem 1rem rgb(11 32 50 / 12%);
+  border-radius: var(--site-control-radius);
+  text-align: left;
 }
 
-.hero-banner-simple {
-  background: linear-gradient(135deg, #16649e, #52a0d7);
-  color: white;
+.form-control, .form-select, .input-group-text {
+  min-width: 0;
+  border-color: var(--site-field-border);
+  border-radius: var(--site-control-radius);
+  background-color: #fff;
 }
 
-.hero-banner {
-  position: relative;
-  background: url("/images/banner-pool.png") center center / cover no-repeat;
-  color: white;
+.form-control:focus, .form-select:focus {
+  background-color: #fff;
 }
 
-.hero-banner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
-  z-index: 1;
+.input-group-text {
+  background-color: var(--site-tint);
 }
 
-.hero-banner > * {
-  position: relative;
-  z-index: 2;
-}
-
-.list-clickable {
-  color: var(--bs-primary) !important; /* Bootstrap's primary blue */
-}
-
-.list-clickable:hover {
-  background-color: #f8f9fa; /* Light gray hover (same as Bootstrap .bg-light) */
+.btn {
+  --bs-btn-border-radius: var(--site-control-radius);
   text-decoration: none;
 }
 
-/* Prevent underline on hover for buttons and links styled as buttons */
-.btn,
-.btn:hover,
-.btn:focus,
-.btn:active {
-  text-decoration: none !important;
-}
-
 .btn-primary {
-  background-color: var(--bs-primary);
-  border-color: var(--bs-primary);
-}
-
-.btn-primary:hover {
-  background-color: #124f7e;
-  border-color: #124f7e;
+  --bs-btn-bg: var(--site-link);
+  --bs-btn-border-color: var(--site-link);
+  --bs-btn-hover-bg: var(--site-link-hover);
+  --bs-btn-hover-border-color: var(--site-link-hover);
+  --bs-btn-active-bg: var(--site-link-hover);
+  --bs-btn-active-border-color: var(--site-link-hover);
+  --bs-btn-disabled-bg: var(--site-link);
+  --bs-btn-disabled-border-color: var(--site-link);
 }
 
 .btn-secondary {
-  background-color: var(--bs-secondary);
-  border-color: var(--bs-secondary);
+  --bs-btn-bg: var(--site-muted);
+  --bs-btn-border-color: var(--site-muted);
 }
 
-.btn-secondary:hover {
-  background-color: #d77f2f;
-  border-color: #d77f2f;
-}
-
-/* Override Bootstrap's btn-outline-primary color */
 .btn-outline-primary {
-  color: #52a0d7;
-  border-color: #52a0d7;
+  --bs-btn-color: var(--site-link);
+  --bs-btn-border-color: var(--site-link);
+  --bs-btn-hover-bg: var(--site-link);
+  --bs-btn-hover-border-color: var(--site-link);
+  --bs-btn-active-bg: var(--site-link);
+  --bs-btn-active-border-color: var(--site-link);
+  --bs-btn-disabled-color: var(--site-link);
+  --bs-btn-disabled-border-color: var(--site-link);
 }
 
-.btn-outline-primary:hover,
-.btn-outline-primary:active,
-.btn-outline-primary:focus {
-  background-color: #52a0d7;
-  color: #fff;
-  border-color: #52a0d7;
+.site-home-actions .btn-primary {
+  --bs-btn-color: var(--site-navy);
+  --bs-btn-bg: var(--site-accent);
+  --bs-btn-border-color: var(--site-accent);
 }
 
 .card:hover .btn-fake-hover {
-  background-color: var(--bs-primary);
+  background: var(--site-link);
   color: #fff;
-  border-color: var(--bs-primary);
+}
+
+.list-clickable {
+  color: var(--site-link) !important;
 }
 
 .resultsContainer {
   min-height: 300px;
 }
 
-.accordion-button:not(.collapsed) {
-  background-color: #16649e; /* your main color */
-  color: #fff; /* text color */
-  box-shadow: none; /* remove default shadow */
+.accordion {
+  --bs-accordion-bg: #fff;
+  --bs-accordion-active-bg: var(--site-tint);
+  --bs-accordion-active-color: var(--site-ink);
+  --bs-accordion-border-radius: var(--site-radius);
+  --bs-accordion-inner-border-radius: calc(var(--site-radius) - 1px);
 }
 
-.accordion-button:not(.collapsed):hover {
-  background-color: #125082; /* slightly darker hover */
+.accordion-button {
+  min-height: 48px;
+  gap: .5rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
-.accordion-button:not(.collapsed)::after {
-  filter: brightness(0) invert(1); /* make the icon white */
-}
-.accordion-button:not(.collapsed):hover::after {
-  filter: brightness(0) invert(1); /* keep it white on hover too */
+.accordion-item, .accordion-body {
+  min-width: 0;
 }
 
-/* Expand button background and color */
-table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control::before,
-table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control::before {
-  background-color: #16649e !important; /* your custom primary color */
-  color: #fff !important; /* white icon */
+.table {
+  --bs-table-bg: #fff;
+  --bs-table-striped-bg: var(--site-tint);
+  --bs-table-border-color: var(--site-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-light {
+  --bs-table-bg: var(--site-tint);
+  --bs-table-color: var(--site-ink);
+}
+
+table.dataTable.dtr-inline.collapsed > tbody > tr > :is(td, th).dtr-control::before {
+  background-color: var(--site-link) !important;
   border: none;
 }
 
@@ -179,15 +270,13 @@ table.dataTable th.sorting {
   vertical-align: middle;
 }
 
-/* Active pagination button */
-.dataTables_wrapper .dataTables_paginate .page-item.active .page-link {
-  background-color: #16649e;
-  border-color: #16649e;
-  color: #fff;
-}
-
-.dataTables_wrapper .dataTables_paginate .page-item .page-link {
-  color: #16649e;
+.pagination {
+  --bs-pagination-color: var(--site-link);
+  --bs-pagination-hover-color: var(--site-link-hover);
+  --bs-pagination-active-bg: var(--site-link);
+  --bs-pagination-active-border-color: var(--site-link);
+  --bs-pagination-disabled-bg: #fff;
+  flex-wrap: wrap;
 }
 
 .dataTables_filter input {
@@ -198,13 +287,20 @@ table.dataTable th.sorting {
   margin-bottom: 5px;
 }
 
-@media (max-width: 767.98px) {
-  .dataTables_wrapper .row > div {
-    margin-bottom: 0.5rem;
-  }
+.top-with-shoutout {
+  top: 50px;
 }
 
-/** End of Override **/
+@media (max-width: 767.98px) {
+  .dataTables_wrapper .row > div {
+    margin-bottom: .5rem;
+  }
+
+  .site-home-actions .btn,
+  main :is(input.form-control, select.form-select):not(.form-control-sm) {
+    min-height: 44px;
+  }
+}
 
 .line-clamp-2 {
   display: -webkit-box;
@@ -238,11 +334,6 @@ form[action$="resources/update.php"] .btn + .btn { margin-left: .5rem; }
   .top-with-shoutout {
     top: 100px;
   }
-  .btn-lg {
-    padding: 0.25rem 0.5rem !important;
-    font-size: 0.875rem !important;
-    border-radius: 0.2rem !important;
-  }
 }
 
 @media (min-width: 992px) {
@@ -252,6 +343,7 @@ form[action$="resources/update.php"] .btn + .btn { margin-left: .5rem; }
 }
 
 .list-clickable:hover {
-  background-color: #f8f9fa;
+  background-color: var(--site-tint);
   cursor: pointer;
+  text-decoration: none;
 }

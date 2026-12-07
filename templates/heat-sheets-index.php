@@ -5,15 +5,17 @@
   'meta_canonical_url' => $base_url . '/heat-sheets'
 ]) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">Heat Sheets</li>
   </ol>
 </nav>
 
-<h1 class="mb-2"><i class="bi bi-list-ol me-1"></i> Heat Sheets</h1>
-<p class="text-muted mb-4">See lane assignments and heats once the meet is underway.</p>
+<h1><i class="bi bi-list-ol me-1"></i> Heat Sheets</h1>
+<p>See lane assignments and heats once the meet is underway.</p>
+<?php $this->end() ?>
 
 <a href="<?= $base_url ?>/upload-data.php" class="btn btn-sm btn-primary mb-4">Upload Meet Document</a>
 

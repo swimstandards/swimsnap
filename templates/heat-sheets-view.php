@@ -5,8 +5,9 @@
   'meta_canonical_url' => $base_url . '/heat-sheets/' . $slug
 ]) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/heat-sheets">Heat Sheets</a></li>
     <li class="breadcrumb-item active" aria-current="page">
@@ -16,6 +17,7 @@
 </nav>
 
 <h1><?= htmlspecialchars($meet_info['sheet_name'] ? 'Heat Sheets – ' . $meet_info['sheet_name'] : 'Meet Sheets') ?></h1>
+<?php $this->end() ?>
 
 <?php include __DIR__ . '/shared/note-report-block.php' ?>
 <?php include __DIR__ . '/shared/meta-block.php' ?>

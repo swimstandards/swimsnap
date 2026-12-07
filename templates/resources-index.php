@@ -5,9 +5,13 @@
 ]) ?>
 <?php session_start(); $flash = $_SESSION['resource_flash'] ?? null; unset($_SESSION['resource_flash']); ?>
 
-<nav aria-label="breadcrumb"><ol class="breadcrumb mb-4"><li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li><li class="breadcrumb-item active">Resources</li></ol></nav>
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-  <div><h1 class="mb-1"><i class="bi bi-bookmarks me-1"></i> Swimming Resources</h1><p class="text-muted mb-0">Helpful websites for the national, zone, and LSC swimming community.</p></div>
+<?php $this->start('page_header') ?>
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li><li class="breadcrumb-item active">Resources</li></ol></nav>
+<h1><i class="bi bi-bookmarks me-1"></i> Swimming Resources</h1>
+<p>Helpful websites for the national, zone, and LSC swimming community.</p>
+<?php $this->end() ?>
+
+<div class="d-flex justify-content-end mb-4">
   <div class="btn-group" role="group" aria-label="Resource view"><button class="btn btn-outline-primary active" data-resource-view="cards"><i class="bi bi-grid-3x3-gap"></i> Cards</button><button class="btn btn-outline-primary" data-resource-view="list"><i class="bi bi-list-ul"></i> List</button></div>
 </div>
 <?php if ($flash): ?><div class="alert alert-<?= htmlspecialchars($flash[0]) ?>"><?= htmlspecialchars($flash[1]) ?></div><?php endif; ?>

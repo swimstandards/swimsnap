@@ -1,7 +1,7 @@
 <?php $this->layout('layout', ['title' => 'SwimSnap', 'full_width' => true]) ?>
 
-<div class="hero-banner-simple text-center">
-  <div class="container-lg py-5 position-relative">
+<header class="site-hero site-home-hero text-center">
+  <div class="site-shell position-relative">
     <a href="https://github.com/swimstandards/swimsnap" target="_blank" rel="noopener"
       class="position-absolute top-0 end-0 mt-3 me-3 text-white text-decoration-none d-flex align-items-center gap-1"
       title="View or contribute on GitHub">
@@ -10,19 +10,18 @@
     </a>
 
     <img src="<?= $base_url ?>/images/logo.png" alt="SwimSnap Logo" style="height: 100px; margin-bottom: 0.5rem;">
-    <h1 class="display-5 fw-bold mb-2">SwimSnap</h1>
-    <p class="lead mb-4">Turn Swim Meet Files Into Web Pages — In a Snap!</p>
+    <h1>SwimSnap<span class="site-accent">.</span></h1>
+    <p class="lead">Turn Swim Meet Files Into Web Pages — In a Snap!</p>
 
-    <div class="mx-auto" style="max-width: 600px;">
+    <div class="site-home-actions mx-auto">
       <!-- Search box with dropdown -->
       <div style="position: relative;" class="mb-4">
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-search"></i></span>
-          <input type="text" id="search-box" class="form-control form-control-lg" placeholder="Search a Meet...">
+          <input type="search" id="search-box" class="form-control form-control-lg" placeholder="Search a meet" aria-label="Search for a meet">
         </div>
         <ul id="search-results-home"
-          class="list-group position-absolute w-100 z-3 d-none"
-          style="top: calc(100% + 0.25rem); max-height: 300px; overflow-y: auto; background-color: #f8f9fa; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05); text-align: left">
+          class="list-group search-results d-none">
         </ul>
       </div>
 
@@ -40,9 +39,9 @@
       </div>
     </div>
   </div>
-</div>
+</header>
 
-<div class="container-lg py-5">
+<div class="site-shell site-content">
   <?php if (!empty($active_meets)): ?>
     <section class="mb-5" aria-labelledby="active-meets-heading">
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
@@ -75,7 +74,7 @@
     <div class="row row-cols-1 row-cols-md-2 g-4">
     <div class="col">
       <div class="card h-100 shadow-sm position-relative">
-        <a href="<?= $base_url ?>/events" class="stretched-link"></a>
+        <a href="<?= $base_url ?>/events" class="stretched-link" aria-label="View event schedules"></a>
         <div class="card-body">
           <h5 class="card-title"><i class="bi bi-calendar-event me-1"></i> Event Schedules</h5>
           <p class="card-text">Explore session timelines and event orders by meet.</p>
@@ -86,7 +85,7 @@
 
     <div class="col">
       <div class="card h-100 shadow-sm position-relative">
-        <a href="<?= $base_url ?>/psych-sheets" class="stretched-link"></a>
+        <a href="<?= $base_url ?>/psych-sheets" class="stretched-link" aria-label="View psych sheets"></a>
         <div class="card-body">
           <h5 class="card-title"><i class="bi bi-people-fill me-1"></i> Psych Sheets</h5>
           <p class="card-text">Preview seeded entries and swimmer rankings before the meet.</p>
@@ -97,7 +96,7 @@
 
     <div class="col">
       <div class="card h-100 shadow-sm position-relative">
-        <a href="<?= $base_url ?>/heat-sheets" class="stretched-link"></a>
+        <a href="<?= $base_url ?>/heat-sheets" class="stretched-link" aria-label="View heat sheets"></a>
         <div class="card-body">
           <h5 class="card-title"><i class="bi bi-list-ol me-1"></i> Heat Sheets</h5>
           <p class="card-text">See lane assignments and heats once the meet is underway.</p>
@@ -108,7 +107,7 @@
 
     <div class="col">
       <div class="card h-100 shadow-sm position-relative">
-        <a href="<?= $base_url ?>/results" class="stretched-link"></a>
+        <a href="<?= $base_url ?>/results" class="stretched-link" aria-label="View results"></a>
         <div class="card-body">
           <h5 class="card-title"><i class="bi bi-clipboard-check me-1"></i> Results</h5>
           <p class="card-text">View session-based results — prelims, finals, and live updates from the meet.</p>

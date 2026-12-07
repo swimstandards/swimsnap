@@ -1,7 +1,8 @@
 <?php $this->layout('layout', ['title' => $meet_info['meet_name']]) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/standards">All Standards</a></li>
     <li class="breadcrumb-item active" aria-current="page"><?= htmlspecialchars(shorten_title($meet_info['meet_name'])) ?></li>
@@ -10,6 +11,7 @@
 
 <h1><?= $meet_info['meet_name'] ?></h1>
 <p><strong>Date:</strong> <?= $meet_info['start_date'] ?> to <?= $meet_info['end_date'] ?></p>
+<?php $this->end() ?>
 
 <?php
 $export_type = 'standards';

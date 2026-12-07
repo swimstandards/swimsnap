@@ -5,8 +5,9 @@
   'meta_canonical_url' => $base_url . '/events/' . $slug
 ]) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/events">Event Schedules</a></li>
     <li class="breadcrumb-item active" aria-current="page"><?= htmlspecialchars(shorten_title($meet_info["meet_name"])) ?></li>
@@ -14,6 +15,7 @@
 </nav>
 
 <h1>Event Schedule</h1>
+<?php $this->end() ?>
 <?php include __DIR__ . '/shared/meta-block.php' ?>
 <?php
 $export_type = 'events';

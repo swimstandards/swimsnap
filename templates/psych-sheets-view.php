@@ -24,8 +24,8 @@ $this->layout('layout', [
 <?php $this->end() ?>
 
 <div class="psych-sheet" id="psych-sheet">
-  <header class="psych-hero">
-    <div class="psych-shell">
+  <header class="site-hero psych-hero">
+    <div class="site-shell">
       <nav class="psych-breadcrumb" aria-label="Breadcrumb">
         <a href="<?= $this->e($base_url) ?>/">Home</a>
         <span aria-hidden="true">/</span>
@@ -39,13 +39,13 @@ $this->layout('layout', [
     </div>
   </header>
 
-  <div class="psych-shell psych-content">
+  <div class="site-shell psych-content">
     <div class="psych-controls">
       <label class="psych-search">Search entries
         <input id="psych-search" type="search" placeholder="Event, swimmer or team" autocomplete="off">
       </label>
-      <label>Division
-        <select id="psych-division"><option value="">All divisions</option></select>
+      <label>Gender
+        <select id="psych-division"><option value="">All genders</option></select>
       </label>
       <label>Event
         <select id="psych-event"><option value="">All events</option></select>

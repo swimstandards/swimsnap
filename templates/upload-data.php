@@ -1,16 +1,18 @@
 <?php $this->layout('layout', ['title' => 'Upload Meet Text']) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">Upload Meet Document</li>
   </ol>
 </nav>
 
 <h1>Upload Meet Document</h1>
-<p class="text-muted">
+<p>
   Paste the content from a meet document (Psych Sheet, Meet Program/Heat Sheet, or Results) below and submit. Only text extracted from PDF is supported at this time.
 </p>
+<?php $this->end() ?>
 
 <?php if (!empty($message)): ?>
   <div class="alert <?= $status === 'success' ? 'alert-success' : (($status === 'skipped' || $status === 'missing_dates') ? 'alert-warning' : 'alert-danger') ?>">

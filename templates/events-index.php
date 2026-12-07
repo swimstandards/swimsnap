@@ -5,15 +5,17 @@
   'meta_canonical_url' => $base_url . '/events'
 ]) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">Event Schedules</li>
   </ol>
 </nav>
 
-<h1 class="mb-2"><i class="bi bi-calendar-event me-1"></i> Event Schedules</h1>
-<p class="text-muted mb-4">Explore session timelines and event orders by meet.</p>
+<h1><i class="bi bi-calendar-event me-1"></i> Event Schedules</h1>
+<p>Explore session timelines and event orders by meet.</p>
+<?php $this->end() ?>
 
 <a href="<?= $base_url ?>/upload-file.php" class="btn btn-sm btn-primary mb-4">Upload a Hytek Event Setup File</a>
 

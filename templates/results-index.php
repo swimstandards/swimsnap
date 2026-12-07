@@ -5,15 +5,17 @@
   'meta_canonical_url' => $base_url . '/results'
 ]) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">Results</li>
   </ol>
 </nav>
 
-<h1 class="mb-2"><i class="bi bi-clipboard-check me-1"></i> Results</h1>
-<p class="text-muted mb-4">View session-based results — prelims, finals, and live updates from the meet.</p>
+<h1><i class="bi bi-clipboard-check me-1"></i> Results</h1>
+<p>View session-based results — prelims, finals, and live updates from the meet.</p>
+<?php $this->end() ?>
 
 <a href="<?= $base_url ?>/upload-data.php" class="btn btn-sm btn-primary mb-4">Upload Results</a>
 

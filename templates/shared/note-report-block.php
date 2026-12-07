@@ -1,14 +1,14 @@
-<div class="position-relative mb-3">
+<div class="mb-3">
   <!-- Report Button -->
-  <button class="btn btn-sm btn-warning position-absolute" style="top: -40px; right: 0;"
+  <button class="btn btn-sm btn-outline-secondary"
     type="button" data-bs-toggle="collapse" data-bs-target="#reportIssueBox"
     aria-expanded="false" aria-controls="reportIssueBox" title="Report a parsing issue">
-    <i class="bi bi-bug"></i>
+    <i class="bi bi-bug" aria-hidden="true"></i> Report parsing issue
   </button>
 
   <!-- Collapsible Report Block -->
   <div class="collapse" id="reportIssueBox">
-    <div class="alert alert-warning small d-flex flex-wrap justify-content-between align-items-start mb-0">
+    <div class="alert alert-warning small d-flex flex-wrap justify-content-between align-items-start mt-2 mb-0">
       <div class="d-flex align-items-center me-3 mb-2 mb-md-0">
         <i class="bi bi-exclamation-triangle-fill text-warning fs-5 me-2"></i>
         <span>

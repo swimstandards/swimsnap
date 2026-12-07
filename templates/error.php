@@ -1,8 +1,11 @@
 <?php $this->layout('layout', ['title' => 'Error']) ?>
 
+<?php $this->start('page_header') ?>
+<h1>Page not found</h1>
+<?php $this->end() ?>
+
 <div class="alert alert-danger">
-  <h4 class="alert-heading">Not Found</h4>
-  <p><?= $message ?? 'The page you are looking for could not be found.' ?></p>
+  <p class="mb-0"><?= $message ?? 'The page you are looking for could not be found.' ?></p>
 </div>
 
 <p>

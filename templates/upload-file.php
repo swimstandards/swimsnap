@@ -1,13 +1,15 @@
 <?php $this->layout('layout', ['title' => 'Upload Time Standards']) ?>
 
+<?php $this->start('page_header') ?>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb mb-4">
+  <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="<?= $base_url ?>/">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">Upload Hytek Event Setup</li>
   </ol>
 </nav>
 
 <h1>Upload Hytek Event Setup File (.zip)</h1>
+<?php $this->end() ?>
 
 
 <?php if (!empty($message)): ?>

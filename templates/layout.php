@@ -53,15 +53,15 @@
   <?php $current_path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'; ?>
 
   <?php if (!isset($full_width)): ?>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div class="container px-4">
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
+      <div class="site-shell d-flex align-items-center">
         <a class="navbar-brand d-flex align-items-center" href="<?= $base_url ?>">
           <img src="<?= $base_url ?>/images/logo.png" alt="SwimSnap" height="32" class="me-2">
           <span class="fw-bold text-white">SwimSnap</span>
         </a>
 
         <!-- Mobile toggle -->
-        <button class="bg-transparent border-0 d-lg-none ms-auto text-white" type="button" id="toggleSearchBtn" aria-label="Toggle search">
+        <button class="bg-transparent border-0 d-lg-none ms-auto text-white" type="button" id="toggleSearchBtn" aria-label="Toggle search" aria-controls="mobileSearch" aria-expanded="false">
           <i class="bi bi-search" id="searchIcon"></i>
           <i class="bi bi-x-lg d-none" id="closeIcon"></i>
         </button>
@@ -105,8 +105,8 @@
     </nav>
 
     <!-- Mobile Search -->
-    <div class="bg-primary d-lg-none px-3 pb-3 collapse" id="mobileSearch">
-      <div class="container-fluid">
+    <div class="site-navbar d-lg-none pb-3 collapse" id="mobileSearch">
+      <div class="site-shell">
         <div class="position-relative">
           <div class="input-group">
             <span class="input-group-text bg-white border-end-0 rounded-start-pill">
@@ -123,17 +123,22 @@
   <?php endif; ?>
 
   <main>
+    <?php if ($page_header = $this->section('page_header')): ?>
+      <header class="site-hero">
+        <div class="site-shell"><?= $page_header ?></div>
+      </header>
+    <?php endif; ?>
     <?php if (!empty($full_width) || !empty($fluid_content)): ?>
       <?= $this->section('content') ?>
     <?php else: ?>
-      <div class="container p-4">
+      <div class="site-shell site-content">
         <?= $this->section('content') ?>
       </div>
     <?php endif; ?>
   </main>
 
-  <footer class="text-center text-muted small py-3 border-top mt-auto">
-    <div class="container">
+  <footer class="site-footer text-center small py-3 mt-auto">
+    <div class="site-shell">
       <span>
         &copy; <?= date('Y') ?> SwimSnap (<?= htmlspecialchars($build_version) ?>) ·
         Open source on <a href="https://github.com/swimstandards/swimsnap" target="_blank" rel="noopener">GitHub</a> ·
@@ -159,6 +164,7 @@
         const $closeIcon = $('#closeIcon');
 
         $mobileSearch.toggleClass('show');
+        this.setAttribute('aria-expanded', String($mobileSearch.hasClass('show')));
 
         if ($mobileSearch.hasClass('show')) {
           $searchIcon.addClass('d-none');
@@ -247,7 +253,8 @@
   <script>
     const urlToShare = window.location.href;
 
-    new QRCode(document.getElementById("qrcode"), {
+    const qrCode = document.getElementById("qrcode");
+    if (qrCode && window.QRCode) new QRCode(qrCode, {
       text: urlToShare,
       width: 100,
       height: 100,
